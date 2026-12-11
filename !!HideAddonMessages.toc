@@ -5,7 +5,9 @@
 ## Version: 1.0.0
 ## IconTexture: Interface\ChatFrame\UI-ChatWhisperIcon
 ## Category: Chat
+## AddonCompartmentFunc: HideAddonMessages_OnAddonCompartmentClick
 ## SavedVariables: HideAddonMessagesDB
 ## DefaultState: enabled
 
 PrintHandler.lua
+Button.lua
