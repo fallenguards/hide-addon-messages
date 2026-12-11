@@ -1,0 +1,11 @@
+## Interface: 16001, 120105, 120107
+## Title: Hide Addon Messages
+## Notes: Moves addon messages out of your chat and behind one button, where you can still read/filter them, and still get notified for critical issues.
+## Author: justawower
+## Version: 1.0.0
+## IconTexture: Interface\ChatFrame\UI-ChatWhisperIcon
+## Category: Chat
+## SavedVariables: HideAddonMessagesDB
+## DefaultState: enabled
+
+PrintHandler.lua

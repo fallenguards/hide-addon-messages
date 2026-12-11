@@ -1,0 +1,57 @@
+name: Bug Report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This tracker is for **Hide Addon Messages**: its folder is `!!HideAddonMessages` and its settings open with `/ham`.
+  - type: textarea
+    id: report
+    attributes:
+      label: What happened?
+      description: What you saw and what you expected instead. If it is about one message, paste its text and say which addon sent it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      description: What you did, in order, and where the message ended up (in chat or behind the button).
+      placeholder: |
+        1. Log in
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game version
+      options:
+        - "WoW Forever"
+        - "Retail"
+    validations:
+      required: true
+  - type: input
+    id: chat
+    attributes:
+      label: Chat addon
+      description: The addon that changes your chat window, if you use one.
+    validations:
+      required: false
+  - type: textarea
+    id: errors
+    attributes:
+      label: Lua errors
+      description: |
+        If the game showed an error, paste the first one here. To see errors, type `/console scriptErrors 1`, or install BugSack and BugGrabber (both are needed).
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: A screenshot helps more than anything. Drag the image into this box.
+    validations:
+      required: false

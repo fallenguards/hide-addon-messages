@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  luacheck:
+    name: Luacheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: nebularg/actions-luacheck@v1
+        with:
+          files: '.'
+          args: '--no-color -q'
+
+  toc-validation:
+    name: TOC validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify TOC file references exist
+        run: |
+          EXIT_CODE=0
+          while IFS= read -r toc; do
+            tocdir="$(dirname "$toc")"
+            while IFS= read -r line; do
+              line="$(echo "$line" | sed 's/\r$//')"
+              [[ -z "$line" ]] && continue
+              [[ "$line" =~ ^## ]] && continue
+              filepath="$tocdir/$(echo "$line" | tr '\\' '/')"
+              if [[ ! -f "$filepath" ]]; then
+                echo "FAIL: $filepath listed in $toc but does not exist"
+                EXIT_CODE=1
+              fi
+            done < "$toc"
+          done < <(git ls-files '*.toc')
+          exit $EXIT_CODE
+
+  tests:
+    name: Tests (Lua ${{ matrix.lua }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lua: ['5.1', '5.4']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: ${{ matrix.lua }}
+      - name: Load the addon and send a line down each path
+        run: lua tools/tests/smoke_test.lua .
+      - name: What goes behind the button and what stays in chat
+        run: lua tools/tests/capture_test.lua .
