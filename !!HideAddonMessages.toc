@@ -3,6 +3,7 @@
 ## Notes: Moves addon messages out of your chat and behind one button, where you can still read/filter them, and still get notified for critical issues.
 ## Author: justawower
 ## Version: 1.0.0
+## X-Curse-Project-ID: 1867204
 ## IconTexture: Interface\ChatFrame\UI-ChatWhisperIcon
 ## Category: Chat
 ## AddonCompartmentFunc: HideAddonMessages_OnAddonCompartmentClick
